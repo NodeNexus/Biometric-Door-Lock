@@ -1,60 +1,71 @@
-# 🔐 Biometric Door Lock (Arduino)
+# Fingerprint door lock
 
-## 📌 Overview
-This project creates a **door lock system with fingerprint authentication** using Arduino.  
-The lock opens only for registered fingerprints, controlled by a **servo motor**.
+A known finger opens the latch for three seconds. New fingers are added from the Serial Monitor.
 
-- Correct fingerprint → Unlocks for 3s  
-- Wrong fingerprint → Access denied (red LED)  
+**[Try it in your browser](https://nodenexus.github.io/Biometric-Door-Lock/)**
 
----
+[![Fingerprint door lock, shown in its browser demo](https://nodenexus.github.io/Biometric-Door-Lock/preview.png)](https://nodenexus.github.io/Biometric-Door-Lock/)
 
-## 🛠️ Hardware Required
-- Arduino Uno/Nano  
-- Fingerprint Sensor (R307, AS608, or GT-511C3)  
-- Servo Motor (SG90/MG995)  
-- LEDs (Red, Green)  
-- Jumper wires, breadboard, 5V supply  
+## What it does
 
----
+- Opens a servo latch for enrolled fingers and closes it again.
+- Adds and erases fingers over the Serial Monitor, with no second sketch.
+- Pauses for 30 seconds after five wrong fingers in a row.
+- Treats a smudged print as "try again", not as a wrong finger.
+- Rejects weak matches, with a limit you can raise.
 
-## 🔌 Wiring
-- Fingerprint Sensor → Arduino:  
-  - VCC → 5V  
-  - GND → GND  
-  - TX → D2  
-  - RX → D3  
+## Parts
 
-- Servo Motor:  
-  - Signal → D9  
-  - VCC → 5V  
-  - GND → GND  
+- Arduino Uno
+- Optical fingerprint sensor (R307, AS608 or similar)
+- Servo
+- Green and red LED, each with a 220 Ω resistor
 
-- LEDs:  
-  - Green → D6  
-  - Red → D7  
+## Wiring
 
----
+| Part | Pin | Board |
+|---|---|---|
+| Fingerprint sensor | TX | D2 |
+| Fingerprint sensor | RX | D3 |
+| Servo | signal | D9 |
+| Green LED | + | D6 |
+| Red LED | + | D7 |
 
-## ▶️ Usage
-1. Install the **Adafruit Fingerprint Sensor Library** from Arduino IDE Library Manager.  
-2. Use the `Enroll` example from the library to store fingerprints.  
-3. Upload this sketch to Arduino.  
-4. Place a registered finger → Servo rotates (unlock).  
-5. Unregistered finger → Red LED blinks.  
+Check the supply voltage printed on your sensor. Give the servo its own 5 V supply if the board resets when it moves.
 
----
+## Build it
 
-## 📂 Repo Structure
-```
-Biometric-Door-Lock/
-│── DoorLock.ino
-└── README.md
-```
+1. Open `DoorLock.ino` in the Arduino IDE, choose the board **Arduino Uno** and upload.
+2. Open the Serial Monitor at 9600 baud, send `e` and follow the instructions to add your finger.
 
----
+Libraries, from the Arduino Library Manager: Adafruit Fingerprint Sensor Library 2.1.4, Servo 1.3.0.
 
-## ✨ Future Improvements
-- Add keypad + PIN for backup unlock.  
-- Connect with IoT for remote monitoring.  
-- Use solenoid lock instead of servo.
+## Commands
+
+| Send | What happens |
+|---|---|
+| `e` | Enrol a finger. It asks for the same finger twice. |
+| `x` | Erase every enrolled finger |
+
+## Settings
+
+At the top of `DoorLock.ino`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `UNLOCK_MS` | 3000 | How long the latch stays open. |
+| `MAX_WRONG`, `LOCKOUT_MS` | 5, 30 s | Wrong fingers in a row before a pause. |
+| `MIN_CONFIDENCE` | 60 | Raise it if a wrong finger is ever accepted. |
+
+## Tested
+
+The sketch compiles for the **Arduino Uno** (arduino:avr 1.8.8), and GitHub compiles it again on every push. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.
+
+## Good to know
+
+- Anyone who can reach the USB port can add a finger. Keep the board on the inside of the door.
+- Decide how you get in when the power is out.
+
+## Licence
+
+[MIT](LICENSE)
