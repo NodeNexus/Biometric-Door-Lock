@@ -113,8 +113,9 @@ void setup() {
   digitalWrite(RED_LED, LOW);
   finger.getParameters();
   finger.getTemplateCount();
+  Serial.print(F("Fingers enrolled: "));
   Serial.print(finger.templateCount);
-  Serial.println(F(" fingers enrolled. Send e to add one, x to erase all."));
+  Serial.println(F(". Send e to add one, x to erase all."));
 }
 
 void loop() {
