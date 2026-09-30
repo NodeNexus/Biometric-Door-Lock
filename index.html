@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fingerprint door lock by Vaishnav Balpande</title>
+<meta name="description" content="A known finger opens the latch for three seconds. New fingers are added from the Serial Monitor.">
+<link rel="canonical" href="https://nodenexus.github.io/Biometric-Door-Lock/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fingerprint door lock by Vaishnav Balpande">
+<meta property="og:description" content="A known finger opens the latch for three seconds. New fingers are added from the Serial Monitor.">
+<meta property="og:url" content="https://nodenexus.github.io/Biometric-Door-Lock/">
+<meta property="og:image" content="https://nodenexus.github.io/Biometric-Door-Lock/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/Biometric-Door-Lock">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Fingerprint door lock</h1><p class="lead">A known finger opens the latch for three seconds. New fingers are added from the Serial Monitor.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/Biometric-Door-Lock">See the code</a><a class="pill" href="#build">Build it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div id="stage"></div></div>
+<div class="world"><h2>Try it here</h2><p class="about">A simulation that follows the rules of the sketch. Change what the sensors see.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Try the right ring finger first. Then send e, press it twice, and try again.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Opens a servo latch for enrolled fingers and closes it again.</li><li>Adds and erases fingers over the Serial Monitor, with no second sketch.</li><li>Pauses for 30 seconds after five wrong fingers in a row.</li><li>Treats a smudged print as &quot;try again&quot;, not as a wrong finger.</li><li>Rejects weak matches, with a limit you can raise.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Wiring</h2><div><h3>You need</h3><ul><li>Arduino Uno</li><li>Optical fingerprint sensor (R307, AS608 or similar)</li><li>Servo</li><li>Green and red LED, each with a 220 Ω resistor</li></ul></div></div>
+<div><div class="panel"><table class="wiring"><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th aria-hidden="true"></th><th scope="col" class="edge">Arduino Uno</th></tr></thead><tbody><tr><th scope="rowgroup" class="partname" rowspan="2">Fingerprint sensor</th><td class="pinname">TX</td><td class="wire" aria-hidden="true" style="--wire:#c8553d"></td><td class="edge">D2</td></tr><tr><td class="pinname">RX</td><td class="wire" aria-hidden="true" style="--wire:#d39a2c"></td><td class="edge">D3</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Servo</th><td class="pinname">signal</td><td class="wire" aria-hidden="true" style="--wire:#4f8a5b"></td><td class="edge">D9</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Green LED</th><td class="pinname">+</td><td class="wire" aria-hidden="true" style="--wire:#4877a8"></td><td class="edge">D6</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Red LED</th><td class="pinname">+</td><td class="wire" aria-hidden="true" style="--wire:#8a68ae"></td><td class="edge">D7</td></tr></tbody></table></div><div class="text" style="margin-top:28px"><p>Check the supply voltage printed on your sensor. Give the servo its own 5 V supply if the board resets when it moves.</p></div></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Build it</h2><div><h3>Libraries</h3><ul><li>Adafruit Fingerprint Sensor Library 2.1.4</li><li>Servo 1.3.0</li></ul></div></div>
+<div><ol class="steps"><li><div>Open <code>DoorLock.ino</code> in the Arduino IDE, choose the board <strong>Arduino Uno</strong> and upload.</div></li><li><div>Open the Serial Monitor at 9600 baud, send <code>e</code> and follow the instructions to add your finger.</div></li></ol><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Send</th><th scope="col" role="columnheader">What happens</th></tr></thead><tbody><tr role="row"><td role="cell"><code>e</code></td><td role="cell">Enrol a finger. It asks for the same finger twice.</td></tr><tr role="row"><td role="cell"><code>x</code></td><td role="cell">Erase every enrolled finger</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>UNLOCK_MS</code></td><td role="cell">3000</td><td role="cell">How long the latch stays open.</td></tr><tr role="row"><td role="cell"><code>MAX_WRONG</code><br><code>LOCKOUT_MS</code></td><td role="cell">5, 30 s</td><td role="cell">Wrong fingers in a row before a pause.</td></tr><tr role="row"><td role="cell"><code>MIN_CONFIDENCE</code></td><td role="cell">60</td><td role="cell">Raise it if a wrong finger is ever accepted.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>Anyone who can reach the USB port can add a finger. Keep the board on the inside of the door.</li><li>Decide how you get in when the power is out.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The sketch compiles for the <strong>Arduino Uno</strong> (arduino:avr 1.8.8), and GitHub compiles it again on every push. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.</p></div></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../Booth-s-Algorithm-ESP-Serial/"><span>Next project</span><b>Booth's algorithm</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/fingerprint.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
